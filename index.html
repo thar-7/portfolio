@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharun S Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Change --accent to recolor the whole site (e.g. #6EA8FF, #F08AD0, #7EE7D0) */
+:root{
+  --accent:#A78BFA;
+  --bg:#08060F;
+  --text:#EEEAF8;
+  --muted:#C6C0DE;
+  --dim:#AAA3C8;
+  --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);font-family:'Manrope',system-ui,sans-serif;line-height:1.65;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(160deg,#07050E 0%,#150B30 48%,#0A1233 100%);
+  background-size:48px 48px,48px 48px,100% 100%;
+  background-attachment:scroll,scroll,fixed;
+  overflow-x:hidden;min-height:100vh;
+}
+h1,h2,h3{font-family:'Sora',sans-serif;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.mono{font-family:'JetBrains Mono',monospace}
+.accent{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* ---------- Intro ---------- */
+#intro{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:space-between;
+  padding:28px 24px;color:#fff;overflow:hidden;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
+    radial-gradient(ellipse at 78% 28%,rgba(139,92,246,.34),transparent 58%),
+    radial-gradient(ellipse at 8% 95%,rgba(37,70,190,.30),transparent 55%),
+    linear-gradient(160deg,#07050E 0%,#150B30 55%,#0A1233 100%);
+  background-size:48px 48px,48px 48px,100% 100%,100% 100%,100% 100%;
+  transition:transform .7s cubic-bezier(.7,0,.2,1);
+}
+#intro.leave{transform:translateY(-100%)}
+#intro .bg{position:absolute;inset:0;color:var(--accent)}
+#intro .bg svg{width:100%;height:100%;display:block}
+#intro .top,#intro .mid,#intro .bottom{position:relative}
+#intro h1{font-weight:800;font-size:clamp(56px,14vw,180px);line-height:.95;letter-spacing:-.04em}
+#intro .role{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(20px,2.8vw,32px);color:#D6D0EC}
+#intro .mid{display:flex;flex-direction:column;gap:24px;padding:48px 0 120px}
+.explore{
+  display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 36px;border:none;border-radius:999px;
+  background:var(--accent);color:var(--bg);font-family:'Sora',sans-serif;font-size:17px;font-weight:700;transition:transform .2s;
+}
+.explore:hover{transform:translateY(-3px)}
+
+/* ---------- Header / menu ---------- */
+header{border-bottom:1px solid var(--line);background:rgba(8,6,15,.88)}
+header .wrap{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:none;border:none;color:var(--text);font-family:'Sora',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;padding:0}
+.brand .bars{display:inline-flex;align-items:flex-end;gap:3px;height:20px;color:var(--accent)}
+.brand .bars span{width:5px;background:currentColor;border-radius:1px}
+nav{display:flex;flex-wrap:wrap;gap:0 28px}
+nav button{min-height:44px;padding:0;background:none;border:none;border-bottom:2px solid transparent;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px}
+nav button.active{color:var(--accent);border-bottom-color:var(--accent)}
+nav button:hover{opacity:.75}
+
+/* ---------- Pages ---------- */
+.page{animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both}
+.page[hidden]{display:none}
+@keyframes pageIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.page.pad{padding-top:80px;padding-bottom:104px;display:flex;flex-direction:column;gap:48px}
+.page.pad[hidden]{display:none}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent)}
+.title{font-weight:800;font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;line-height:1.02}
+.lead{font-size:19px;max-width:54ch;color:var(--muted)}
+
+.glass{
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:transform .25s,border-color .25s,background .25s;
+}
+.glass:hover{transform:translateY(-5px);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.cell{flex:1 1 320px;min-width:0}
+
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:999px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:var(--text);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:transparent}
+
+.tag{padding:3px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px}
+.chip{padding:6px 14px;background:rgba(255,255,255,.07);border-radius:8px;font-size:14px;font-weight:600}
+.label{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent)}
+.small-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim)}
+
+/* Home */
+.hero{display:flex;flex-wrap:wrap;gap:56px 48px;align-items:center;padding-top:72px;padding-bottom:88px}
+.hero .copy{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero h1{font-weight:800;font-size:clamp(38px,6vw,76px);line-height:1.03;letter-spacing:-.04em}
+.hero .art{flex:1 1 400px;min-width:0;max-width:100%;color:var(--accent)}
+.hero .art svg{width:100%;height:auto;display:block}
+.marquee{background:#05030C;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
+.track{display:flex;width:max-content;animation:marquee 34s linear infinite;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:clamp(18px,2.4vw,28px);white-space:nowrap;color:var(--accent)}
+.track div{display:flex;gap:36px;padding-right:36px;align-items:center}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.stat{padding:28px;display:flex;flex-direction:column;gap:6px;flex:1 1 220px;min-width:0}
+.stat b{font-family:'Sora',sans-serif;font-weight:800;font-size:56px;line-height:1;letter-spacing:-.04em;color:var(--accent)}
+.stat span{font-size:15px;color:var(--dim)}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.4s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Projects / skills / experience */
+.project{display:flex;flex-wrap:wrap;gap:32px 56px;padding:36px}
+.project .col{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.project h2{font-weight:700;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.project ul,.card ul{margin:0;padding-left:20px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow i{font-style:normal;color:var(--accent)}
+.model{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.model.best{border:1.5px solid var(--accent);font-weight:600}
+.model.best em{font-style:normal;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.step{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1 1 200px;min-width:0;border-top:3px solid var(--accent)}
+.step h3{font-size:19px;font-weight:700}
+.step p{font-size:15px;color:var(--muted)}
+.skill{padding:28px;display:flex;flex-direction:column;gap:10px}
+.skill h3{font-weight:600;font-size:22px;line-height:1.3}
+.card{padding:28px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-weight:700;font-size:22px;letter-spacing:-.01em}
+.card .head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+.card .where{color:var(--accent);font-weight:700;font-size:15px}
+.card p{color:var(--muted)}
+.contact h1{font-weight:800;font-size:clamp(40px,8vw,104px);line-height:1;letter-spacing:-.045em;max-width:14ch;text-wrap:balance}
+.contact .value{font-family:'Sora',sans-serif;font-weight:600;font-size:20px;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);background:#05030C;color:#9088B0}
+footer .wrap{padding-top:28px;padding-bottom:28px;font-family:'JetBrains Mono',monospace;font-size:13px}
+
+@media (prefers-reduced-motion:reduce){
+  #intro{transition:none}.page{animation:none}.track{animation:none}.draw{animation:none;stroke-dashoffset:0}
+  .glass:hover,.btn:hover,.explore:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <div class="bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="introArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="#fff" opacity="0.09">
+        <rect x="700" y="560" width="46" height="240" rx="4"/><rect x="772" y="500" width="46" height="300" rx="4"/>
+        <rect x="844" y="530" width="46" height="270" rx="4"/><rect x="916" y="450" width="46" height="350" rx="4"/>
+        <rect x="988" y="480" width="46" height="320" rx="4"/><rect x="1060" y="400" width="46" height="400" rx="4"/>
+        <rect x="1132" y="430" width="46" height="370" rx="4"/><rect x="1204" y="350" width="46" height="450" rx="4"/>
+        <rect x="1276" y="380" width="46" height="420" rx="4"/>
+      </g>
+      <path d="M0 700 L140 650 L280 680 L420 600 L560 630 L700 520 L840 560 L980 420 L1120 450 L1260 300 L1440 250 L1440 800 L0 800Z" fill="url(#introArea)"/>
+      <polyline class="draw" points="0,700 140,650 280,680 420,600 560,630 700,520 840,560 980,420 1120,450 1260,300 1440,250" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#08060F" stroke="currentColor" stroke-width="3">
+        <circle cx="420" cy="600" r="7"/><circle cx="700" cy="520" r="7"/><circle cx="980" cy="420" r="7"/><circle cx="1260" cy="300" r="7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="top mono" style="font-size:14px;font-weight:500"><span>tharun.s</span></div>
+  <div class="mid">
+    <div class="mono accent" style="font-size:14px">Data analysis · Dashboards · Machine learning</div>
+    <h1>Tharun S</h1>
+    <div class="role">Data Analyst and Software Engineer</div>
+    <div style="padding-top:16px"><button class="explore" id="explore">Explore <span aria-hidden="true">→</span></button></div>
+  </div>
+  <div class="bottom mono" style="font-size:13px;font-weight:500;color:#D6D0EC">Trichy, Tamil Nadu · Click Explore to view my work</div>
+</section>
+
+<!-- ============ SITE ============ -->
+<div id="site">
+<header>
+  <div class="wrap">
+    <button class="brand" data-go="home">
+      <span class="bars" aria-hidden="true"><span style="height:9px"></span><span style="height:15px"></span><span style="height:20px"></span></span>
+      Tharun S
+    </button>
+    <nav aria-label="Main">
+      <button data-go="home" class="active">Home</button>
+      <button data-go="projects">Projects</button>
+      <button data-go="skills">Skills</button>
+      <button data-go="experience">Experience</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<main>
+<section class="page" id="home">
+  <div class="wrap hero">
+    <div class="copy">
+      <div class="mono accent" style="font-size:14px">Data Analyst · Software Engineer · Trichy, Tamil Nadu</div>
+      <h1>Turning raw data into <span class="accent">decisions</span>.</h1>
+      <p class="lead">Computer Science Engineering graduate with hands-on experience in Python development, data analysis and REST API design. I clean and explore data with Pandas and NumPy, build dashboards in Power BI, and train machine learning models for prediction.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
+        <button class="btn primary" data-go="projects">View projects</button>
+        <button class="btn" data-go="contact">Contact me</button>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Illustration of an analytics dashboard with bar, donut and line charts">
+        <defs>
+          <linearGradient id="dashArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="0.5" y="0.5" width="519" height="419" rx="20" fill="#150E2E" stroke="#fff" stroke-opacity="0.14"/>
+        <g fill="#fff" opacity="0.25"><circle cx="26" cy="24" r="4"/><circle cx="42" cy="24" r="4"/><circle cx="58" cy="24" r="4"/></g>
+        <rect x="24" y="50" width="150" height="68" rx="12" fill="#fff" fill-opacity="0.05" stroke="#fff" stroke-opacity="0.1"/>
+        <rect x="38" y="66" width="56" height="6" rx="3" fill="#fff" opacity="0.35"/>
+        <rect x="38" y="84" width="88" height="16" rx="4" fill="currentColor"/>
+        <rect x="185" y="50" width="150" height="68" rx="12" fill="#fff" fill-opacity="0.05" stroke="#fff" stroke-opacity="0.1"/>
+        <rect x="199" y="66" width="48" height="6" rx="3" fill="#fff" opacity="0.35"/>
+        <rect x="199" y="84" width="70" height="16" rx="4" fill="#fff" opacity="0.7"/>
+        <rect x="346" y="50" width="150" height="68" rx="12" fill="#fff" fill-opacity="0.05" stroke="#fff" stroke-opacity="0.1"/>
+        <rect x="360" y="66" width="60" height="6" rx="3" fill="#fff" opacity="0.35"/>
+        <rect x="360" y="84" width="96" height="16" rx="4" fill="#fff" opacity="0.7"/>
+        <rect x="24" y="132" width="278" height="180" rx="12" fill="#fff" fill-opacity="0.04" stroke="#fff" stroke-opacity="0.1"/>
+        <g stroke="#fff" stroke-opacity="0.1"><line x1="40" y1="170" x2="286" y2="170"/><line x1="40" y1="212" x2="286" y2="212"/><line x1="40" y1="254" x2="286" y2="254"/></g>
+        <g fill="#fff" fill-opacity="0.22">
+          <rect x="46" y="232" width="20" height="52" rx="3"/><rect x="76" y="212" width="20" height="72" rx="3"/><rect x="106" y="222" width="20" height="62" rx="3"/>
+          <rect x="136" y="192" width="20" height="92" rx="3"/><rect x="166" y="202" width="20" height="82" rx="3"/><rect x="196" y="172" width="20" height="112" rx="3"/>
+          <rect x="226" y="182" width="20" height="102" rx="3"/>
+        </g>
+        <rect x="256" y="152" width="20" height="132" rx="3" fill="currentColor"/>
+        <rect x="314" y="132" width="182" height="180" rx="12" fill="#fff" fill-opacity="0.04" stroke="#fff" stroke-opacity="0.1"/>
+        <circle cx="405" cy="206" r="46" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="16"/>
+        <circle cx="405" cy="206" r="46" fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="180 289" transform="rotate(-90 405 206)"/>
+        <circle cx="350" cy="288" r="4" fill="currentColor"/>
+        <g fill="#fff" opacity="0.4"><circle cx="410" cy="288" r="4"/><rect x="360" y="285" width="34" height="6" rx="3" opacity="0.6"/><rect x="420" y="285" width="34" height="6" rx="3" opacity="0.6"/></g>
+        <rect x="24" y="326" width="472" height="78" rx="12" fill="#fff" fill-opacity="0.04" stroke="#fff" stroke-opacity="0.1"/>
+        <path d="M40 384 L100 366 L160 374 L220 352 L280 360 L340 342 L400 348 L480 336 L480 396 L40 396Z" fill="url(#dashArea)"/>
+        <polyline class="draw" points="40,384 100,366 160,374 220,352 280,360 340,342 400,348 480,336" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <div><span>Python</span><span>/</span><span>SQL</span><span>/</span><span>Pandas</span><span>/</span><span>NumPy</span><span>/</span><span>Power BI</span><span>/</span><span>Matplotlib</span><span>/</span><span>Seaborn</span><span>/</span><span>Scikit-learn</span><span>/</span><span>EDA</span><span>/</span><span>MySQL</span><span>/</span></div>
+      <div><span>Python</span><span>/</span><span>SQL</span><span>/</span><span>Pandas</span><span>/</span><span>NumPy</span><span>/</span><span>Power BI</span><span>/</span><span>Matplotlib</span><span>/</span><span>Seaborn</span><span>/</span><span>Scikit-learn</span><span>/</span><span>EDA</span><span>/</span><span>MySQL</span><span>/</span></div>
+    </div>
+  </div>
+
+  <div class="wrap row" style="padding-top:80px;padding-bottom:80px">
+    <div class="glass stat"><b>3</b><span>Projects built end to end</span></div>
+    <div class="glass stat"><b>2</b><span>Internships: data science and software</span></div>
+    <div class="glass stat"><b>7.5</b><span>CGPA, B.E. Computer Science</span></div>
+    <div class="glass stat"><b>2026</b><span>Graduated</span></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page pad wrap" id="projects" hidden>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">Projects</div>
+    <h1 class="title">Things I've built</h1>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <article class="glass project">
+      <div class="col">
+        <div class="label">Machine learning · Data analysis</div>
+        <h2>Heart Disease Prediction</h2>
+        <p style="color:var(--muted)">A model that predicts heart disease risk from patient medical data. I handled preprocessing, exploratory data analysis, model training and evaluation.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="col" style="gap:22px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="small-label">Pipeline</div>
+          <div class="flow"><span class="chip">Preprocessing</span><i>→</i><span class="chip">EDA</span><i>→</i><span class="chip">Training</span><i>→</i><span class="chip">Evaluation</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="small-label">Models compared</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="model">Logistic Regression</div>
+            <div class="model">Decision Tree</div>
+            <div class="model best"><span>Random Forest</span><em>Highest accuracy</em></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="glass project">
+      <div class="col">
+        <div class="label">Backend · REST APIs</div>
+        <h2>License Application System</h2>
+        <p style="color:var(--muted)">A backend system that manages license applications, scheduling and approvals for end-to-end case handling.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span></div>
+      </div>
+      <div class="col" style="gap:22px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="small-label">Case flow</div>
+          <div class="flow"><span class="chip">Application</span><i>→</i><span class="chip">Scheduling</span><i>→</i><span class="chip">Approval</span></div>
+        </div>
+        <ul>
+          <li>Secure user data handling and API-based communication between system modules</li>
+          <li>Streamlined workflows that reduced manual processing steps</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="glass project">
+      <div class="col">
+        <div class="label">Full stack · Healthcare</div>
+        <h2>Smart Emergency Blood &amp; Organ Availability System</h2>
+        <p style="color:var(--muted)">A web platform that shows real-time blood and organ availability during emergencies, connecting hospitals, blood banks and donors through one centralized platform.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px"><span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">HTML / CSS</span></div>
+      </div>
+      <div class="col" style="gap:22px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="small-label">Modules</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="chip">Donor registration</span><span class="chip">Hospital requests</span><span class="chip">Blood bank management</span><span class="chip">Emergency alerts</span>
+          </div>
+        </div>
+        <ul><li>Blood-group compatibility matching and donor search backed by a MySQL database</li></ul>
+      </div>
+    </article>
+  </div>
+  <div style="color:var(--dim)">More of my code is on <a href="https://github.com/thar-7" class="accent" style="font-weight:700;text-decoration:underline">GitHub</a>.</div>
+</section>
+
+<!-- SKILLS -->
+<section class="page pad wrap" id="skills" hidden>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">Skills</div>
+    <h1 class="title">What I work with</h1>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="mono" style="font-size:14px;color:var(--dim)">How I work with data</div>
+    <div class="row" style="gap:16px">
+      <div class="glass step"><h3>Collect</h3><p>SQL, MySQL and MongoDB</p></div>
+      <div class="glass step"><h3>Clean</h3><p>Pandas and NumPy preprocessing</p></div>
+      <div class="glass step"><h3>Explore</h3><p>Exploratory data analysis in Jupyter Notebook</p></div>
+      <div class="glass step"><h3>Visualize</h3><p>Power BI, Matplotlib and Seaborn</p></div>
+      <div class="glass step"><h3>Predict</h3><p>Scikit-learn models and predictive modeling</p></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="mono" style="font-size:14px;color:var(--dim)">Full toolkit</div>
+    <div class="row">
+      <div class="glass skill cell"><div class="label">Programming</div><h3>Python, Java, SQL</h3></div>
+      <div class="glass skill cell"><div class="label">Data analysis &amp; visualization</div><h3>Pandas, NumPy, Power BI, Matplotlib, Seaborn, EDA</h3></div>
+      <div class="glass skill cell"><div class="label">Machine learning</div><h3>Scikit-learn, Logistic Regression, Decision Tree, Random Forest, Predictive Modeling</h3></div>
+      <div class="glass skill cell"><div class="label">Databases</div><h3>MySQL, MongoDB</h3></div>
+      <div class="glass skill cell"><div class="label">Tools</div><h3>Jupyter Notebook, Git</h3></div>
+      <div class="glass skill cell"><div class="label">Languages</div><h3>English, Tamil</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="page pad wrap" id="experience" hidden>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="eyebrow">Experience</div>
+    <h1 class="title">Experience and education</h1>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px 56px">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div class="mono" style="font-size:14px;color:var(--dim)">Internships</div>
+      <div class="glass card">
+        <div class="head"><h2>Data Science Intern</h2><span class="mono small-label" style="font-size:13px">Mar 2026 – May 2026</span></div>
+        <div class="where">EdiGlobe</div>
+        <p>Applied data science techniques to real-world datasets. Recognized for effective communication, work ethic and eagerness to learn.</p>
+      </div>
+      <div class="glass card">
+        <h2>Software Development Intern</h2>
+        <div class="where">Inforios Software Company</div>
+        <ul>
+          <li>Collaborated with the development team on software solutions</li>
+          <li>Assisted in debugging and improving backend workflows</li>
+          <li>Learned agile development methods and version control practices</li>
+        </ul>
+      </div>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div class="mono" style="font-size:14px;color:var(--dim)">Education</div>
+      <div class="glass card">
+        <div class="head"><h2>B.E. Computer Science and Engineering</h2><span class="mono small-label" style="font-size:13px">2022 – 2026</span></div>
+        <div class="where">J.J. College of Engineering and Technology</div>
+        <p>CGPA: 7.5</p>
+      </div>
+      <div class="glass card">
+        <div class="head"><h2>Higher Secondary (HSC)</h2><span class="mono small-label" style="font-size:13px">2021 – 2022</span></div>
+        <div class="where">S.D.A Matriculation Hr. Sec. School</div>
+        <p>Percentage: 77%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page pad wrap contact" id="contact" hidden>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="eyebrow">Contact</div>
+    <h1>Let's find the story in your data.</h1>
+    <p class="lead">I'm looking for Data Analyst and Software Engineer roles. Send me a message and I'll reply soon.</p>
+  </div>
+  <div class="row">
+    <div class="glass card cell" style="gap:8px"><div class="label">Email</div><div class="value">tharuns2601@gmail.com</div></div>
+    <div class="glass card cell" style="gap:8px"><div class="label">Phone</div><div class="value">+91 94432 47971</div></div>
+    <div class="glass card cell" style="gap:8px"><div class="label">Location</div><div class="value">Trichy, Tamil Nadu</div></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <a class="btn primary" style="min-height:52px;font-size:15px" href="https://linkedin.com/in/tharun-s-4b58532a7" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" style="min-height:52px;font-size:15px" href="https://github.com/thar-7" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Tharun S · Trichy, Tamil Nadu</div></footer>
+</div>
+
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-go]'));
+
+  // Explore: slide the intro up, then remove it
+  document.getElementById('explore').addEventListener('click', function () {
+    intro.classList.add('leave');
+    setTimeout(function () { intro.style.display = 'none'; window.scrollTo(0, 0); }, 700);
+  });
+
+  // Menu: show one page at a time
+  function show(id) {
+    pages.forEach(function (p) { p.hidden = p.id !== id; });
+    document.querySelectorAll('nav button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-go') === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-go')); });
+  });
+})();
+</script>
+</body>
+</html>
